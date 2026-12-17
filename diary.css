@@ -1,0 +1,1067 @@
+/* ==========================================================================
+   梦的记事本 · 桌上那本手绘条格本
+   点房间里的淡紫线圈本翻开：暖白横线纸、手写体日记、自动收好的字迹，
+   一页一页像真的纸那样翻过去。所有纹样都是本地 CSS / 内联 SVG。
+   ========================================================================== */
+
+/* 房间里的旧物按钮：现在电脑与记事本都可以翻开。规则与旧电脑按钮一致。 */
+.thing-slot--notebook {
+  pointer-events: auto;
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 0;
+  text-align: initial;
+  cursor: url("assets/cursor-hand.png") 15 2, pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.thing-slot--notebook .thing__art { pointer-events: none; }
+
+.thing-slot--notebook:hover .thing__art {
+  filter: drop-shadow(0 0 11px rgba(255, 220, 143, 0.76));
+}
+
+.thing-slot--notebook:focus-visible { outline: none; }
+
+.thing-slot--notebook:focus-visible .thing__art {
+  outline: 2px dashed var(--accent);
+  outline-offset: 10px;
+  border-radius: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   整屏：像房间一样的淡彩纸面，中间安安静静放着本子
+   -------------------------------------------------------------------------- */
+
+.diary {
+  --font-diary: "KaiTi", "STKaiti", "Kaiti SC", "BiauKai", "FangSong", "Microsoft YaHei", cursive;
+  --font-diary-ui: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Heiti SC", sans-serif;
+  --diary-plum: #4c3664;
+  --diary-muted: #75608c;
+  --diary-line: #6a527e;
+  --diary-pink: #d789a3;
+
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  row-gap: clamp(6px, 1.3vh, 14px);
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  padding: clamp(14px, 2.5vh, 24px) clamp(16px, 4vw, 54px) clamp(12px, 2.2vh, 20px);
+  overflow: hidden;
+  isolation: isolate;
+  outline: none;
+  color: var(--diary-plum);
+  font-family: var(--font-diary-ui);
+  font-size: 14px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  background:
+    radial-gradient(44% 54% at 4% 0%, rgba(255, 225, 184, 0.82) 0%, rgba(255, 225, 184, 0) 100%),
+    radial-gradient(42% 52% at 100% 0%, rgba(201, 212, 249, 0.8) 0%, rgba(201, 212, 249, 0) 100%),
+    radial-gradient(48% 56% at 100% 100%, rgba(251, 199, 217, 0.76) 0%, rgba(251, 199, 217, 0) 100%),
+    radial-gradient(44% 54% at 0% 100%, rgba(190, 231, 217, 0.8) 0%, rgba(190, 231, 217, 0) 100%),
+    linear-gradient(180deg, #fffaf2 0%, #fbf5ed 100%);
+}
+
+.diary[hidden] { display: none !important; }
+
+.diary *,
+.diary *::before,
+.diary *::after { box-sizing: border-box; }
+
+.diary button { font-family: inherit; }
+
+.diary__grain {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background: url("assets/room/grain.svg") 0 0 / 240px 240px repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.48;
+}
+
+.diary__scenery {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.diary__top,
+.diary__stage,
+.diary__foot {
+  position: relative;
+  z-index: 2;
+}
+
+.diary__top,
+.diary__foot { z-index: 3; }
+
+/* --------------------------------------------------------------------------
+   顶栏：手绘彩虹兔标 + 本子的名字 + 合上本子
+   -------------------------------------------------------------------------- */
+
+.diary__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  max-width: 1240px;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.diary__brand {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 14px);
+  min-width: 0;
+}
+
+.diary__brand-mark {
+  flex: none;
+  width: clamp(50px, 4.8vw, 68px);
+  height: auto;
+  transform: rotate(-3deg);
+  filter: drop-shadow(0 2px 0 rgba(84, 57, 93, 0.13));
+}
+
+.diary__title {
+  margin: 0;
+  color: #493168;
+  font-family: var(--font-diary);
+  font-size: clamp(26px, 2.9vw, 38px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+  text-shadow: 0 1px 0 #fff;
+}
+
+.diary__subtitle {
+  margin: 0.4em 0 0;
+  color: var(--diary-muted);
+  font-family: var(--font-diary);
+  font-size: clamp(13px, 1.16vw, 16px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.09em;
+  white-space: nowrap;
+}
+
+.diary__close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42em;
+  min-height: 42px;
+  margin: 0;
+  padding: 0.46em 0.95em 0.46em 0.68em;
+  border: 1.6px solid #664d79;
+  border-radius: 19px 15px 20px 16px / 17px 20px 15px 19px;
+  color: var(--diary-plum);
+  background: #fffaf0;
+  box-shadow: 0 3px 0 rgba(96, 67, 111, 0.24), 0 8px 14px rgba(84, 56, 92, 0.1);
+  font-family: var(--font-diary);
+  font-size: clamp(17px, 1.45vw, 20px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  cursor: url("assets/cursor-hand.png") 15 2, pointer;
+  touch-action: manipulation;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.diary__close:hover {
+  background: #fff2dc;
+  transform: translateY(-2px) rotate(1deg);
+  box-shadow: 0 5px 0 rgba(96, 67, 111, 0.22), 0 10px 16px rgba(84, 56, 92, 0.12);
+}
+
+.diary__close:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 rgba(96, 67, 111, 0.24);
+}
+
+.diary__close:focus-visible {
+  outline: 2px dashed #ad5748;
+  outline-offset: 3px;
+}
+
+.diary__close-x {
+  display: grid;
+  place-items: center;
+  width: 1.38em;
+  height: 1.38em;
+  padding-bottom: 0.05em;
+  border-radius: 50%;
+  color: #654c76;
+  background: #f8cfd8;
+  box-shadow: inset 0 -1px 0 rgba(111, 76, 117, 0.18);
+  font-family: "Segoe UI Symbol", "Microsoft YaHei", sans-serif;
+  font-size: 1.05em;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+   本子本体
+   -------------------------------------------------------------------------- */
+
+.diary__stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+.diary__book {
+  /* fitBook() 在打开与窗口变化时写入这两个值，让整本刚好落在视口里。 */
+  --sheet-w: 548px;
+  --sheet-h: 700px;
+  --pad-l: clamp(44px, 11.5cqw, 64px);
+  --pad-r: clamp(18px, 5.4cqw, 32px);
+  --pad-t: clamp(18px, 4.5cqw, 27px);
+  --pad-b: clamp(9px, 2.4cqw, 14px);
+  --ink-size: clamp(17.5px, 4.32cqw, 23.5px);
+  --rule-gap: clamp(30px, 7.1cqw, 38.5px);
+  --rule-color: rgba(125, 135, 191, 0.34);
+  --margin-color: rgba(226, 140, 155, 0.46);
+
+  position: relative;
+  flex: none;
+  width: var(--sheet-w);
+  height: var(--sheet-h);
+  perspective: 2300px;
+  perspective-origin: 52% 46%;
+  container-type: inline-size;
+  isolation: isolate;
+}
+
+/* 露出来的一圈淡紫书封 */
+.diary__cover {
+  position: absolute;
+  z-index: 0;
+  inset: -15px -17px -17px -25px;
+  border: 2px solid #583e69;
+  border-radius: 27px 21px 23px 30px;
+  background:
+    radial-gradient(circle at 6px 6px, rgba(255, 255, 255, 0.2) 1.3px, transparent 1.7px) 0 0 / 17px 17px,
+    radial-gradient(80% 100% at 12% 0%, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(140deg, #b2a3d3 0%, #9a87bf 48%, #8270a8 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 0 0 5px rgba(255, 255, 255, 0.08),
+    0 30px 40px -16px rgba(75, 48, 89, 0.4),
+    0 10px 18px rgba(75, 48, 89, 0.18);
+  pointer-events: none;
+}
+
+.diary__cover::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1.5px dashed rgba(255, 249, 238, 0.4);
+  border-radius: 22px 17px 18px 25px;
+}
+
+/* 纸页叠起来的厚度 */
+.diary__stack {
+  position: absolute;
+  z-index: 1;
+  top: 3px;
+  right: -5px;
+  bottom: -7px;
+  left: 3px;
+  border-radius: 5px 15px 15px 5px;
+  background: #f7eee0;
+  box-shadow:
+    1px 1px 0 #fffaf0,
+    2px 2px 0 #e3d4bd,
+    3px 3px 0 #f9f1e3,
+    4px 4px 0 #d8c6ae,
+    5px 6px 0 #f1e6d5,
+    7px 8px 12px rgba(76, 48, 88, 0.18);
+  pointer-events: none;
+}
+
+.diary__stack--b {
+  top: 5px;
+  right: -8px;
+  bottom: -10px;
+  left: 5px;
+  background: #f2e7d6;
+  box-shadow:
+    0 0 0 1px #ccb89e,
+    4px 5px 9px rgba(76, 48, 88, 0.16);
+}
+
+/* 正在写的那一页 */
+.diary__sheet {
+  --ink-page: #433257;
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--pad-t) var(--pad-r) var(--pad-b) var(--pad-l);
+  overflow: hidden;
+  border-radius: 5px 15px 15px 5px;
+  color: var(--ink-page);
+  background:
+    radial-gradient(110% 72% at 50% 0%, rgba(255, 253, 246, 0.96) 0%, rgba(255, 249, 235, 0.3) 62%, rgba(255, 249, 235, 0) 100%),
+    linear-gradient(118deg, #fffbf2 0%, #fdf6e8 50%, #f8eedb 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(146, 117, 153, 0.4),
+    inset 0 0 22px rgba(215, 189, 160, 0.16),
+    0 2px 0 #e8d8c1,
+    0 4px 0 #fbf5e8,
+    0 6px 0 #d8c7ac,
+    0 16px 28px rgba(88, 57, 94, 0.22);
+}
+
+.diary__sheet::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: calc(var(--pad-l) - clamp(12px, 2.4cqw, 15px));
+  top: calc(var(--pad-t) + clamp(38px, 8.6cqw, 50px));
+  bottom: clamp(30px, 7.2cqw, 44px);
+  width: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, rgba(226, 140, 155, 0.18), var(--margin-color) 12%, var(--margin-color) 86%, rgba(226, 140, 155, 0.18));
+  pointer-events: none;
+}
+
+.diary__sheet[data-ink="0"] { --ink-page: #433257; }
+.diary__sheet[data-ink="1"] { --ink-page: #2d435c; }
+.diary__sheet[data-ink="2"] { --ink-page: #543c3a; }
+.diary__sheet[data-ink="3"] { --ink-page: #56304c; }
+.diary__sheet[data-ink="4"] { --ink-page: #2d4a47; }
+
+.diary__sheet-head {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding-bottom: clamp(7px, 1.65cqw, 11px);
+}
+
+.diary__date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15em 0.62em;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-diary);
+}
+
+.diary__date-label {
+  flex: none;
+  padding: 0.14em 0.58em 0.18em;
+  border: 1.3px solid rgba(108, 85, 131, 0.5);
+  border-radius: 9px 7px 10px 7px;
+  color: #6a5484;
+  background: rgba(247, 221, 146, 0.6);
+  font-size: clamp(10px, 2.25cqw, 13px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.16em;
+  transform: rotate(-3deg);
+  white-space: nowrap;
+}
+
+.diary__date-value {
+  color: var(--ink-page);
+  font-size: clamp(13px, 3.4cqw, 19.5px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.035em;
+  white-space: nowrap;
+}
+
+.diary__day-value {
+  color: var(--ink-page);
+  font-size: clamp(12px, 2.82cqw, 16px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  opacity: 0.86;
+  white-space: nowrap;
+}
+
+.diary__weather {
+  flex: none;
+  width: clamp(42px, 13.4cqw, 78px);
+  height: auto;
+  margin-right: 0.2em;
+  transform: rotate(4deg);
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.65));
+}
+
+/* 会实时显示的横线格写字区 */
+.diary__ink {
+  position: relative;
+  z-index: 1;
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  resize: none;
+  background-color: transparent;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--rule-gap) - 1px),
+    var(--rule-color) calc(var(--rule-gap) - 1px),
+    var(--rule-color) var(--rule-gap)
+  );
+  background-repeat: repeat;
+  background-attachment: local;
+  color: inherit;
+  caret-color: #c05f84;
+  font-family: var(--font-diary);
+  font-size: var(--ink-size);
+  font-weight: 400;
+  line-height: var(--rule-gap);
+  letter-spacing: 0.035em;
+  text-align: left;
+  text-indent: 0;
+  white-space: pre-wrap;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  overscroll-behavior: contain;
+  tab-size: 2;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(125, 101, 148, 0.42) transparent;
+}
+
+.diary__ink::placeholder {
+  color: var(--ink-page);
+  opacity: 0.34;
+  font-family: var(--font-diary);
+  font-weight: 400;
+  letter-spacing: 0.035em;
+}
+
+.diary__ink:focus { outline: none; }
+
+.diary__ink::selection {
+  color: inherit;
+  background: rgba(244, 194, 210, 0.72);
+}
+
+.diary__ink::-webkit-scrollbar { width: 6px; }
+.diary__ink::-webkit-scrollbar-track { background: transparent; }
+.diary__ink::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  background: rgba(125, 101, 148, 0.36);
+}
+
+.diary__sheet:focus-within {
+  box-shadow:
+    inset 0 0 0 1px rgba(146, 117, 153, 0.4),
+    inset 0 0 22px rgba(215, 189, 160, 0.16),
+    0 2px 0 #e8d8c1,
+    0 4px 0 #fbf5e8,
+    0 6px 0 #d8c7ac,
+    0 16px 28px rgba(88, 57, 94, 0.22),
+    0 0 0 3px rgba(246, 212, 133, 0.56);
+}
+
+/* 准备翻过去时垫在下面的静态纸页（与 textarea 共用排版，字迹位置完全一致） */
+.diary__ink--print {
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  scrollbar-width: none;
+}
+
+.diary__folio {
+  position: relative;
+  z-index: 2;
+  display: block;
+  flex: none;
+  margin-top: clamp(4px, 1.2cqw, 8px);
+  color: var(--ink-page);
+  font-family: var(--font-diary);
+  font-size: clamp(11px, 2.7cqw, 16px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+  text-align: center;
+  opacity: 0.66;
+  pointer-events: none;
+}
+
+.diary__folio b {
+  font-weight: 700;
+  font-size: 1.08em;
+}
+
+/* --------------------------------------------------------------------------
+   翻页：真正会转过去的一叶纸
+   -------------------------------------------------------------------------- */
+
+.diary__leaf {
+  position: absolute;
+  z-index: 9;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.diary__leaf.is-active { visibility: visible; }
+
+.diary__leaf.is-next { animation: diary-leaf-next 780ms cubic-bezier(0.43, 0.04, 0.24, 1) both; }
+.diary__leaf.is-prev { animation: diary-leaf-prev 780ms cubic-bezier(0.43, 0.04, 0.24, 1) both; }
+
+@keyframes diary-leaf-next {
+  0% { transform: rotateY(0deg); }
+  18% { transform: rotateY(-24deg); }
+  100% { transform: rotateY(-180deg); }
+}
+
+@keyframes diary-leaf-prev {
+  0% { transform: rotateY(-180deg); }
+  100% { transform: rotateY(0deg); }
+}
+
+.diary__leaf-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform-style: flat;
+}
+
+.diary__leaf-face--front {
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(110% 72% at 50% 0%, rgba(255, 253, 246, 0.96) 0%, rgba(255, 249, 235, 0.3) 62%, rgba(255, 249, 235, 0) 100%),
+    linear-gradient(118deg, #fffbf2 0%, #fdf6e8 50%, #f8eedb 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(146, 117, 153, 0.4),
+    0 16px 30px rgba(70, 44, 85, 0.26);
+}
+
+/* 纸背：翻到半空时露出的另一面，也印着淡淡的横线 */
+.diary__leaf-face--back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transform: rotateY(180deg);
+  border-radius: 15px 5px 5px 15px;
+  color: rgba(116, 94, 138, 0.4);
+  background-color: #faf1e1;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--rule-gap) - 1px),
+      rgba(125, 135, 191, 0.25) calc(var(--rule-gap) - 1px),
+      rgba(125, 135, 191, 0.25) var(--rule-gap)
+    ),
+    linear-gradient(118deg, #fbf2e3 0%, #f5ead7 100%);
+  box-shadow: inset 0 0 0 1px rgba(146, 117, 153, 0.32), 0 16px 30px rgba(70, 44, 85, 0.24);
+}
+
+/* 翻动时纸面的一点点明暗：靠装订线的位置深一些，像真的弯着腰。 */
+.diary__leaf-face::after {
+  content: "";
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    rgba(56, 37, 72, 0.2) 0%,
+    rgba(56, 37, 72, 0.06) 8%,
+    rgba(56, 37, 72, 0) 22%,
+    rgba(255, 255, 255, 0) 68%,
+    rgba(78, 52, 92, 0.06) 92%,
+    rgba(78, 52, 92, 0.13) 100%
+  );
+}
+
+.diary__back-mark {
+  font-family: var(--font-diary);
+  font-size: clamp(18px, 4.2cqw, 23px);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  transform: rotate(-4deg);
+}
+
+.diary__back-star {
+  width: clamp(22px, 5.2cqw, 30px);
+  height: auto;
+  opacity: 0.55;
+  transform: rotate(9deg);
+}
+
+/* 左侧的线圈装订 */
+.diary__rings {
+  position: absolute;
+  z-index: 12;
+  left: -24px;
+  top: clamp(22px, 4.6cqw, 34px);
+  bottom: clamp(24px, 5cqw, 36px);
+  width: 40px;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.34) 46%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(ellipse at 50% 50%, #fffaf0 0 17%, #7c6a91 19% 32%, #ebe2f2 34% 47%, #6c5a86 49% 58%, rgba(108, 90, 134, 0) 60%) 0 0 / 100% clamp(28px, 6.1cqw, 35px) repeat-y;
+  filter: drop-shadow(1px 2px 0 rgba(55, 37, 71, 0.24));
+}
+
+/* 粉色丝带书签，从本子底下探出来 */
+.diary__ribbon {
+  position: absolute;
+  z-index: 2;
+  right: clamp(42px, 9.5cqw, 62px);
+  bottom: clamp(-44px, -7.8cqw, -34px);
+  width: clamp(17px, 3.7cqw, 22px);
+  height: clamp(58px, 12.5cqw, 70px);
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(90deg, #e58fae 0%, #ef9fbc 35%, #d7779a 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+  box-shadow: 0 3px 4px rgba(78, 45, 85, 0.18);
+  pointer-events: none;
+}
+
+/* 右上角斜贴的一条粉格和纸胶带 */
+.diary__tape {
+  position: absolute;
+  z-index: 14;
+  top: clamp(-19px, -3.4cqw, -13px);
+  right: clamp(28px, 6.2cqw, 44px);
+  width: clamp(84px, 22cqw, 126px);
+  height: clamp(22px, 5.1cqw, 30px);
+  transform: rotate(5deg);
+  opacity: 0.94;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.5) 0 5px, rgba(255, 255, 255, 0) 5px 11px),
+    linear-gradient(180deg, rgba(248, 184, 204, 0.9), rgba(241, 163, 187, 0.9));
+  clip-path: polygon(0 10%, 4% 0, 96% 4%, 100% 0, 98% 91%, 100% 100%, 4% 96%, 0 100%);
+  box-shadow: 0 2px 3px rgba(80, 52, 82, 0.14);
+  pointer-events: none;
+}
+
+/* 两颗贴在纸边的小贴纸：不挡字迹 */
+.diary__sticker {
+  position: absolute;
+  z-index: 15;
+  display: block;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 2px rgba(76, 48, 88, 0.18));
+}
+
+.diary__sticker svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.diary__sticker--heart {
+  right: clamp(-13px, -2.4cqw, -8px);
+  top: clamp(80px, 21cqw, 122px);
+  width: clamp(28px, 6.2cqw, 38px);
+  transform: rotate(9deg);
+}
+
+.diary__sticker--star {
+  left: clamp(-18px, -2.8cqw, -11px);
+  bottom: clamp(20px, 4.8cqw, 32px);
+  width: clamp(29px, 6.4cqw, 38px);
+  transform: rotate(-12deg);
+}
+
+/* --------------------------------------------------------------------------
+   底部：自动保存的小字 + 翻页
+   -------------------------------------------------------------------------- */
+
+.diary__foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.diary__save {
+  grid-column: 1;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42em;
+  margin: 0;
+  color: #6c5685;
+  font-family: var(--font-diary);
+  font-size: clamp(14px, 1.28vw, 17px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.045em;
+  white-space: nowrap;
+}
+
+.diary__save-heart {
+  color: #d47b9c;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.95em;
+  line-height: 1;
+}
+
+.diary__save.is-saving { color: #9a5677; }
+.diary__save.is-error { color: #9b4752; }
+
+/* 纸页比较小的时候（手机竖屏、矮横屏），日期让位给月份与星期，避免挤到 doodle。 */
+@container (max-width: 372px) {
+  .diary__date-label { display: none; }
+  .diary__date { gap: 0.08em 0.42em; }
+  .diary__weather { width: clamp(40px, 14cqw, 56px); margin-right: 0; }
+}
+
+.diary__save.is-saving .diary__save-heart { animation: diary-heart 0.55s ease-in-out infinite alternate; }
+
+@keyframes diary-heart {
+  from { transform: scale(1); }
+  to { transform: scale(1.22) rotate(-8deg); }
+}
+
+.diary__turn {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.8vw, 22px);
+  min-width: 0;
+}
+
+.diary__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.32em;
+  min-height: 44px;
+  margin: 0;
+  padding: 0.47em 1.15em 0.43em;
+  border: 1.7px solid #604977;
+  border-radius: 19px 14px 20px 15px / 15px 19px 16px 20px;
+  color: #49345e;
+  background: #fff9ed;
+  box-shadow: 0 4px 0 rgba(94, 70, 113, 0.26), 0 8px 12px rgba(88, 58, 95, 0.11);
+  font-family: var(--font-diary);
+  font-size: clamp(17px, 1.65vw, 21px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  cursor: url("assets/cursor-hand.png") 15 2, pointer;
+  touch-action: manipulation;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.diary__btn--next { background: #ffe8a4; }
+
+.diary__btn:hover:not(:disabled) {
+  background: #fff1c9;
+  transform: translateY(-2px) rotate(-1deg);
+  box-shadow: 0 6px 0 rgba(94, 70, 113, 0.24), 0 11px 15px rgba(88, 58, 95, 0.13);
+}
+
+.diary__btn--prev:hover:not(:disabled) { background: #fff3dd; }
+
+.diary__btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(94, 70, 113, 0.24);
+}
+
+.diary__btn:focus-visible,
+.diary__close:focus-visible {
+  outline: 2px dashed #ad5748;
+  outline-offset: 4px;
+}
+
+.diary__btn:disabled {
+  opacity: 0.34;
+  box-shadow: 0 2px 0 rgba(94, 70, 113, 0.16);
+  cursor: default;
+}
+
+.diary__arrow {
+  display: inline-block;
+  font-family: "Segoe UI Symbol", "Times New Roman", serif;
+  font-size: 1.42em;
+  font-weight: 400;
+  line-height: 0.7;
+  transform: translateY(-0.06em);
+}
+
+.diary__pager {
+  min-width: 7.4em;
+  margin: 0;
+  color: #5c476f;
+  font-family: var(--font-diary);
+  font-size: clamp(15px, 1.45vw, 18px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.diary__pager b {
+  display: inline-block;
+  min-width: 1.1em;
+  color: #a44e79;
+  font-family: var(--font-diary);
+  font-size: clamp(22px, 2.1vw, 28px);
+  font-weight: 700;
+  line-height: 0.95;
+  transform: rotate(-3deg);
+}
+
+.diary__pager-of {
+  color: #79648e;
+  font-size: 0.88em;
+}
+
+.diary__hint {
+  grid-column: 3;
+  justify-self: end;
+  margin: 0;
+  color: #76618b;
+  font-family: var(--font-diary);
+  font-size: clamp(14px, 1.25vw, 16.5px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.045em;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   开合：本子从房间中间被捧起来、合上时轻轻收回去
+   -------------------------------------------------------------------------- */
+
+.diary.is-entering { animation: diary-veil-in 0.32s ease-out both; }
+.diary.is-entering .diary__book { animation: diary-book-in 0.58s cubic-bezier(0.2, 0.82, 0.25, 1) both; }
+
+.diary.is-closing {
+  pointer-events: none;
+  animation: diary-veil-out 0.28s ease-in both;
+}
+
+.diary.is-closing .diary__book { animation: diary-book-out 0.28s cubic-bezier(0.45, 0, 0.7, 0.32) both; }
+
+@keyframes diary-veil-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes diary-veil-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes diary-book-in {
+  0% { opacity: 0; transform: translateY(22px) scale(0.88) rotate(-2.2deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+
+@keyframes diary-book-out {
+  0% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(18px) scale(0.9) rotate(1.5deg); }
+}
+
+/* --------------------------------------------------------------------------
+   平板 / 手机竖屏
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 760px) {
+  .diary {
+    row-gap: 8px;
+    padding: 13px 14px 12px;
+  }
+
+  .diary__scenery { display: none; }
+
+  .diary__top { gap: 8px; }
+  .diary__brand { gap: 7px; }
+  .diary__brand-mark { width: clamp(40px, 10.6vw, 54px); }
+  .diary__title { font-size: clamp(24px, 6.5vw, 31px); letter-spacing: 0.055em; }
+  .diary__subtitle { margin-top: 0.3em; font-size: clamp(11px, 2.9vw, 13px); letter-spacing: 0.055em; }
+  .diary__close { min-height: 40px; gap: 0.3em; padding: 0.4em 0.72em 0.4em 0.52em; font-size: clamp(15.5px, 4.1vw, 18px); }
+  .diary__close-x { width: 1.3em; height: 1.3em; }
+
+  .diary__foot {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .diary__save,
+  .diary__hint { display: none; }
+
+  .diary__turn {
+    grid-column: 1;
+    gap: clamp(7px, 2.2vw, 12px);
+  }
+
+  .diary__btn {
+    min-height: 44px;
+    padding: 0.42em clamp(0.68em, 3vw, 0.95em) 0.38em;
+    font-size: clamp(16.5px, 4.6vw, 19px);
+    letter-spacing: 0.035em;
+  }
+
+  .diary__pager {
+    min-width: 0;
+    font-size: clamp(13px, 3.6vw, 15px);
+  }
+
+  .diary__pager b { font-size: clamp(20px, 5.4vw, 24px); }
+}
+
+@media (max-width: 360px) {
+  .diary__subtitle { display: none; }
+  .diary__close { font-size: 15px; }
+  .diary__btn { padding-left: 0.55em; padding-right: 0.55em; }
+}
+
+/* --------------------------------------------------------------------------
+   矮横屏（手机横过来）：把本子放左边，标题和翻页收进右边一列
+   -------------------------------------------------------------------------- */
+
+@media (max-height: 540px) and (orientation: landscape) and (min-width: 600px) {
+  .diary {
+    grid-template-columns: minmax(0, 1fr) minmax(160px, 218px);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    column-gap: clamp(12px, 3vw, 34px);
+    row-gap: 4px;
+    padding: 10px clamp(16px, 3vw, 34px);
+  }
+
+  .diary__scenery { display: none; }
+
+  .diary__top {
+    grid-column: 2;
+    grid-row: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 7px;
+    padding-top: 2px;
+  }
+
+  .diary__brand { gap: 6px; }
+  .diary__brand-mark { width: 38px; }
+  .diary__title { font-size: clamp(22px, 4vw, 28px); letter-spacing: 0.035em; }
+  .diary__subtitle { display: none; }
+  .diary__close { align-self: flex-end; min-height: 34px; padding: 0.26em 0.68em 0.26em 0.46em; font-size: 15px; }
+
+  .diary__stage {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    align-self: stretch;
+  }
+
+  .diary__foot {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    align-self: stretch;
+  }
+
+  .diary__save {
+    display: inline-flex;
+    order: 3;
+    justify-self: auto;
+    max-width: 100%;
+    font-size: 13.5px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .diary__turn {
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .diary__btn {
+    min-height: 38px;
+    padding: 0.3em 0.95em 0.27em;
+    font-size: 18px;
+  }
+
+  .diary__pager { font-size: 14px; }
+  .diary__pager b { font-size: 22px; }
+  .diary__hint { display: none; }
+}
+
+/* --------------------------------------------------------------------------
+   减少动态效果：不播开合动画、不播翻页旋转（JS 也会直接切到目标页）
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .diary.is-entering,
+  .diary.is-entering .diary__book,
+  .diary.is-closing,
+  .diary.is-closing .diary__book,
+  .diary__leaf,
+  .diary__save.is-saving .diary__save-heart {
+    animation: none !important;
+  }
+
+  .diary__close,
+  .diary__btn { transition: none; }
+}

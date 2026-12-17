@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <filter id="cut" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="5.5" result="spread"/>
+      <feFlood flood-color="#fffaef" result="paper"/>
+      <feComposite in="paper" in2="spread" operator="in" result="border"/>
+      <feMerge>
+        <feMergeNode in="border"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#cut)">
+    <circle cx="48" cy="46" r="20" fill="#f1c5ae" stroke="#6b4a52" stroke-width="5.2"/>
+    <circle cx="112" cy="46" r="20" fill="#f1c5ae" stroke="#6b4a52" stroke-width="5.2"/>
+    <circle cx="48" cy="46" r="10.5" fill="#f4a7b2"/>
+    <circle cx="112" cy="46" r="10.5" fill="#f4a7b2"/>
+    <circle cx="80" cy="86" r="46" fill="#f2cab5" stroke="#6b4a52" stroke-width="5.2"/>
+    <circle cx="66" cy="82" r="4.6" fill="#5c4149"/>
+    <circle cx="94" cy="82" r="4.6" fill="#5c4149"/>
+    <circle cx="64.5" cy="80.5" r="1.4" fill="#fff8e4"/>
+    <circle cx="92.5" cy="80.5" r="1.4" fill="#fff8e4"/>
+    <ellipse cx="80" cy="94" rx="12.5" ry="9.5" fill="#fce7d5"/>
+    <path d="M76 91.5 Q80 88.5 84 91.5 Q83 96 80 97 Q77 96 76 91.5 Z" fill="#735158"/>
+    <path d="M80 97 v3.3 M80 100.3 Q76 104 71.5 101 M80 100.3 Q84 104 88.5 101"
+          fill="none" stroke="#6b4a52" stroke-width="3.2" stroke-linecap="round"/>
+    <ellipse cx="55" cy="95" rx="8" ry="4.2" fill="#f39da6" opacity=".78"/>
+    <ellipse cx="105" cy="95" rx="8" ry="4.2" fill="#f39da6" opacity=".78"/>
+    <path d="M47 68 l3.2 6.8 6.2.8 -4.5 4.4 1.2 6.2 -6.1 -3.4 -6.1 3.4 1.2 -6.2 -4.5 -4.4 6.2 -.8 Z"
+          fill="#f8dd82" stroke="#6b4a52" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+</svg>

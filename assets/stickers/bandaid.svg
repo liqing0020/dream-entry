@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <filter id="cut" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="5.5" result="spread"/>
+      <feFlood flood-color="#fffaef" result="paper"/>
+      <feComposite in="paper" in2="spread" operator="in" result="border"/>
+      <feMerge>
+        <feMergeNode in="border"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#cut)">
+    <g transform="rotate(-18 80 80)">
+      <rect x="20" y="59" width="120" height="43" rx="21.5" fill="#f5c4b2" stroke="#6b4a52" stroke-width="5"/>
+      <rect x="56" y="63" width="48" height="35" rx="11" fill="#fde4d3" stroke="#6b4a52" stroke-width="3.4"/>
+      <g fill="#d99384">
+        <circle cx="34" cy="74" r="2.2"/>
+        <circle cx="42" cy="80.5" r="2.2"/>
+        <circle cx="34" cy="87" r="2.2"/>
+        <circle cx="126" cy="74" r="2.2"/>
+        <circle cx="118" cy="80.5" r="2.2"/>
+        <circle cx="126" cy="87" r="2.2"/>
+      </g>
+      <path d="M80 93 C77 89 66 82 66 74 C66 66 75 65 80 71 C85 65 94 66 94 74 C94 82 83 89 80 93 Z"
+            fill="#e9879d" stroke="#6b4a52" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M70 73 Q71 70 74 70" fill="none" stroke="#ffd5da" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

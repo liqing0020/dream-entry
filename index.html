@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="推开一扇旧门，走进一场来自旧电脑的梦。">
+  <title>梦的入口</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" as="image" href="assets/door.png" type="image/png">
+  <link rel="preload" as="image" href="assets/room/computer.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/room/notebook.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/room/console.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="computer.css">
+  <link rel="stylesheet" href="diary.css">
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <main class="threshold" id="threshold" data-state="idle" data-next="">
+    <h1 class="sr-only">梦的入口</h1>
+
+    <div class="scene" id="scene">
+      <div class="stage">
+        <!-- 门后的暖光。门扇转开时从右侧先漏出来。 -->
+        <div class="portal" aria-hidden="true"></div>
+
+        <button class="door" id="door" type="button" aria-label="推开房门，进入网站">
+          <img class="door__art" id="doorArt"
+               src="assets/door.png" width="650" height="1507"
+               alt="" draggable="false" decoding="async" fetchpriority="high">
+          <!-- 贴纸由 script.js 每次打开时随机挑选、贴在安全区域。 -->
+          <span class="door__stickers" id="doorStickers" aria-hidden="true"></span>
+          <span class="door__shade" aria-hidden="true"></span>
+          <span class="door__knob-glint" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 门后的房间：没有可见文字；三件会漂浮、会碰撞的旧物都可以打开。 -->
+    <section class="room" id="room" tabindex="-1" aria-label="门后的房间：三件会漂浮碰撞的旧物" aria-hidden="true" inert>
+      <div class="room__grain" aria-hidden="true"></div>
+      <div class="room__sparkles" id="roomSparkles" aria-hidden="true"></div>
+      <div class="room__things" id="roomThings">
+        <button class="thing-slot thing-slot--computer" data-object="computer" type="button" aria-label="打开旧电脑">
+          <img class="thing__art" src="assets/room/computer.svg" width="840" height="760"
+               alt="一台米白色的旧电脑" draggable="false" decoding="async">
+        </button>
+        <button class="thing-slot thing-slot--notebook" data-object="notebook" type="button" aria-label="翻开手绘记事本，写日记">
+          <img class="thing__art" src="assets/room/notebook.svg" width="680" height="720"
+               alt="一本画着彩虹和兔子、夹着铅笔的手绘记事本" draggable="false" decoding="async">
+        </button>
+        <button class="thing-slot thing-slot--console" data-object="console" type="button" aria-label="打开复古游戏机，玩梦的卡带">
+          <img class="thing__art" src="assets/room/console.svg" width="520" height="640"
+               alt="一台插着梦的卡带的薄荷色复古游戏机" draggable="false" decoding="async">
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         复古电脑内部 · DREAM·98
+         点击房间里的旧电脑进入；古早 Windows 风格的桌面、原创像素图标、
+         「梦境读取器.exe」与「梦的记事本」。全部在同一个页面里。
+         ==================================================================== -->
+    <div class="computer" id="computer" role="dialog" aria-modal="true"
+         aria-label="DREAM·98，旧电脑的内部" tabindex="-1" hidden>
+      <div class="computer__crt">
+        <!-- 开机：黑底 BIOS → 梦境标 → 桌面 -->
+        <div class="boot" id="boot" aria-hidden="true">
+          <div class="boot__bios">
+            <pre class="boot__text">DREAM·98 BIOS v1.98
+Copyright (C) 1998 梦的入口
+
+Memory Test : 640K  OK
+
+Detecting IDE Primary Master ... DREAM DISK 8.4MB
+Detecting Dream Reader ......... FOUND
+Detecting Rainbow Door ......... OPEN
+
+Loading DREAM·98 ...</pre>
+            <div class="boot__load"><i></i></div>
+          </div>
+          <div class="boot__splash">
+            <span class="boot__cloud boot__cloud--a"></span>
+            <span class="boot__cloud boot__cloud--b"></span>
+            <span class="boot__cloud boot__cloud--c"></span>
+            <img class="boot__mark" src="assets/computer/icons/logo.png" width="64" height="64" alt="">
+            <p class="boot__brand">DREAM<span>·</span>98</p>
+            <p class="boot__tagline">梦 的 入 口</p>
+            <div class="boot__bar"><i></i></div>
+            <p class="boot__loading">正在醒来…</p>
+          </div>
+          <p class="boot__hint">点击任意处跳过开机</p>
+        </div>
+
+        <!-- 桌面 -->
+        <div class="desktop" id="desktop" tabindex="-1" aria-label="DREAM·98 桌面">
+          <div class="desktop__wall" aria-hidden="true"></div>
+
+          <div class="desktop__icons" id="desktopIcons" role="group" aria-label="桌面图标">
+            <button class="deskicon" type="button" data-desktop-app="system" aria-label="打开我的电脑" title="双击打开">
+              <img src="assets/computer/icons/computer.png" width="32" height="32" alt="" draggable="false">
+              <span class="deskicon__label">我的电脑</span>
+            </button>
+            <button class="deskicon" type="button" data-desktop-app="reader" aria-label="打开梦境读取器程序" title="双击打开">
+              <img src="assets/computer/icons/reader.png" width="32" height="32" alt="" draggable="false">
+              <span class="deskicon__label">梦境读取器.exe</span>
+            </button>
+            <button class="deskicon" type="button" data-desktop-app="notebook" aria-label="打开梦的记事本" title="双击打开">
+              <img src="assets/computer/icons/notebook.png" width="32" height="32" alt="" draggable="false">
+              <span class="deskicon__label">梦的记事本</span>
+            </button>
+            <button class="deskicon" type="button" data-desktop-app="recycle" aria-label="打开回收站" title="双击打开">
+              <img src="assets/computer/icons/recycle.png" width="32" height="32" alt="" draggable="false">
+              <span class="deskicon__label">回收站</span>
+            </button>
+          </div>
+
+          <div class="windows-layer" id="windowsLayer">
+            <!-- 梦境读取器.exe -->
+            <section class="window window--reader" id="win-reader" data-app="reader" data-title="梦境读取器.exe"
+                     role="dialog" aria-labelledby="readerTitle" hidden>
+              <header class="window__bar" data-drag-handle>
+                <img class="window__icon" src="assets/computer/icons/reader.png" width="16" height="16" alt="">
+                <h2 class="window__title" id="readerTitle">梦境读取器.exe</h2>
+                <div class="window__controls">
+                  <button class="winbtn" type="button" data-win-action="minimize" aria-label="最小化梦境读取器"><span class="glyph glyph--min" aria-hidden="true"></span></button>
+                  <button class="winbtn" type="button" data-win-action="maximize" aria-label="最大化或还原梦境读取器"><span class="glyph glyph--max" aria-hidden="true"></span></button>
+                  <button class="winbtn winbtn--close" type="button" data-win-action="close" aria-label="关闭梦境读取器"><span class="glyph glyph--close" aria-hidden="true"></span></button>
+                </div>
+              </header>
+              <div class="window__menubar" role="menubar" aria-label="梦境读取器菜单">
+                <div class="menubar__item">
+                  <button class="menubar__trigger" type="button" role="menuitem" aria-haspopup="true" aria-expanded="false">文件(<u>F</u>)</button>
+                  <ul class="menu-drop" role="menu" hidden>
+                    <li role="none"><button class="menu-drop__item" type="button" role="menuitem" data-menu-action="close-app">关闭(<u>C</u>)</button></li>
+                  </ul>
+                </div>
+                <div class="menubar__item">
+                  <button class="menubar__trigger" type="button" role="menuitem" aria-haspopup="true" aria-expanded="false">读取(<u>D</u>)</button>
+                  <ul class="menu-drop" role="menu" hidden>
+                    <li role="none"><button class="menu-drop__item" type="button" role="menuitem" data-menu-action="reader-draw">读取一次</button></li>
+                    <li role="none"><button class="menu-drop__item" type="button" role="menuitem" data-menu-action="open-album">打开梦的记事本</button></li>
+                    <li role="separator" class="menu-drop__sep"></li>
+                    <li role="none"><button class="menu-drop__item" type="button" role="menuitem" data-menu-action="reset-records">重置梦境记录…</button></li>
+                  </ul>
+                </div>
+                <div class="menubar__item">
+                  <button class="menubar__trigger" type="button" role="menuitem" aria-haspopup="true" aria-expanded="false">帮助(<u>H</u>)</button>
+                  <ul class="menu-drop" role="menu" hidden>
+                    <li role="none"><button class="menu-drop__item" type="button" role="menuitem" data-menu-action="about-reader">关于梦境读取器…</button></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="window__body reader-shell">
+                <div class="reader">
+                <div class="reader__main">
+                  <div class="reader__screen" id="readerScreen" data-phase="idle" data-rarity="" data-theme="">
+                    <span class="reader__version" aria-hidden="true">DREAM READER v1.98</span>
+                    <div class="reader__stage" id="readerStage">
+                      <div class="reader__pile" aria-hidden="true"><i></i><i></i><i></i></div>
+                      <div class="reader__cardslot" id="readerCardSlot"></div>
+                      <span class="reader__badge" id="readerBadge" hidden></span>
+                    </div>
+                    <div class="reader__beam" aria-hidden="true"></div>
+                    <div class="reader__flash" aria-hidden="true"></div>
+                    <div class="reader__signal" aria-hidden="true"><span>梦境信号</span><i></i><i></i><i></i><i></i><i></i></div>
+                  </div>
+                  <div class="reader__under">
+                    <p class="reader__status" id="readerStatus" role="status" aria-live="polite">把一枚梦放进去，看看它会变成什么。</p>
+                    <div class="reader__actions">
+                      <button class="btn btn--primary reader__draw" id="readerDraw" type="button"><span class="btn__spark" aria-hidden="true">✦</span><span id="readerDrawLabel">读取一次</span></button>
+                      <button class="btn" id="readerAlbumBtn" type="button">打开梦的记事本</button>
+                    </div>
+                  </div>
+                </div>
+                <aside class="reader__side" aria-label="读取记录">
+                  <fieldset class="groupbox">
+                    <legend>读取记录</legend>
+                    <dl class="stats">
+                      <div><dt>已读取</dt><dd><span id="readerDrawCount">0</span> 次</dd></div>
+                      <div><dt>已收集</dt><dd><span id="readerOwnedCount">0</span> / <span id="readerTotalCount">10</span> 张</dd></div>
+                      <div><dt>隐藏卡</dt><dd><span id="readerHiddenCount">0</span> / <span id="readerHiddenTotal">2</span> 张</dd></div>
+                    </dl>
+                    <div class="meter" aria-hidden="true"><i id="readerMeter"></i></div>
+                    <p class="stats__note" id="readerLatest">还没有读取过梦境。</p>
+                  </fieldset>
+                  <fieldset class="groupbox">
+                    <legend>梦境波段</legend>
+                    <ul class="raritylist">
+                      <li data-rarity="daily"><i aria-hidden="true"></i><span>常梦</span><b>58%</b></li>
+                      <li data-rarity="rare"><i aria-hidden="true"></i><span>奇梦</span><b>36%</b></li>
+                      <li data-rarity="hidden"><i aria-hidden="true"></i><span>隐藏卡</span><b>6%</b></li>
+                    </ul>
+                    <p class="stats__note">每次独立读取；重复的梦也会被记下来。</p>
+                  </fieldset>
+                  <p class="reader__tip">抽到的卡会自动住进「梦的记事本」，每页四张。<br>点击卡片可以翻到背面读一读它。</p>
+                </aside>
+                </div>
+              </div>
+            </section>
+
+            <!-- 梦的记事本 -->
+            <section class="window window--notebook" id="win-notebook" data-app="notebook" data-title="梦的记事本"
+                     role="dialog" aria-labelledby="notebookTitle" hidden>
+              <header class="window__bar" data-drag-handle>
+                <img class="window__icon" src="assets/computer/icons/notebook.png" width="16" height="16" alt="">
+                <h2 class="window__title" id="notebookTitle">梦的记事本</h2>
+                <div class="window__controls">
+                  <button class="winbtn" type="button" data-win-action="minimize" aria-label="最小化梦的记事本"><span class="glyph glyph--min" aria-hidden="true"></span></button>
+                  <button class="winbtn" type="button" data-win-action="maximize" aria-label="最大化或还原梦的记事本"><span class="glyph glyph--max" aria-hidden="true"></span></button>
+                  <button class="winbtn winbtn--close" type="button" data-win-action="close" aria-label="关闭梦的记事本"><span class="glyph glyph--close" aria-hidden="true"></span></button>
+                </div>
+              </header>
+              <div class="window__menubar" role="menubar" aria-label="梦的记事本菜单">
+                <div class="menubar__item">
+                  <button class="menubar__trigger" type="button" role="menuitem" aria-haspopup="true" aria-expanded="false">文件(<u>F</u>)</button>
+                  <ul class="menu-drop" role="menu" hidden>
+                    <li role="none"><button class="menu-drop__item" type="button" role="menuitem" data-menu-action="close-app">关闭(<u>C</u>)</button></li>
+                  </ul>
+                </div>
+                <div class="menubar__item">
+                  <button class="menubar__trigger" type="button" role="menuitem" aria-haspopup="true" aria-expanded="false">收藏(<u>C</u>)</button>
+                  <ul class="menu-drop" role="menu" hidden>
+                    <li role="none"><button class="menu-drop__item" type="button" role="menuitem" data-menu-action="open-reader">去读取梦境</button></li>
+                    <li role="separator" class="menu-drop__sep"></li>
+                    <li role="none"><button class="menu-drop__item" type="button" role="menuitem" data-menu-action="reset-records">重置梦境记录…</button></li>
+                  </ul>
+                </div>
+                <div class="menubar__item">
+                  <button class="menubar__trigger" type="button" role="menuitem" aria-haspopup="true" aria-expanded="false">查看(<u>V</u>)</button>
+                  <ul class="menu-drop" role="menu" hidden>
+                    <li role="none"><button class="menu-drop__item" type="button" role="menuitem" data-menu-action="album-prev">上一页</button></li>
+                    <li role="none"><button class="menu-drop__item" type="button" role="menuitem" data-menu-action="album-next">下一页</button></li>
+                    <li role="separator" class="menu-drop__sep"></li>
+                    <li role="none"><button class="menu-drop__item" type="button" role="menuitem" data-menu-action="album-first">回到第一页</button></li>
+                  </ul>
+                </div>
+                <div class="menubar__item">
+                  <button class="menubar__trigger" type="button" role="menuitem" aria-haspopup="true" aria-expanded="false">帮助(<u>H</u>)</button>
+                  <ul class="menu-drop" role="menu" hidden>
+                    <li role="none"><button class="menu-drop__item" type="button" role="menuitem" data-menu-action="about-notebook">关于梦的记事本…</button></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="window__body notebook">
+                <header class="notebook__head">
+                  <div>
+                    <p class="notebook__eyebrow">— 梦的记事本 —</p>
+                    <h3 class="notebook__title">卡片收藏</h3>
+                  </div>
+                  <p class="notebook__progress" aria-live="polite">已收集 <b id="albumOwned">0</b> / <span id="albumTotal">10</span> 张 · 已读取 <b id="albumDraws">0</b> 次</p>
+                </header>
+                <p class="notebook__hint" id="albumHint">点击卡片可以翻到背面，读一读这张梦留下的话。还没有的梦会显示为卡背。</p>
+                <div class="album">
+                  <div class="album__rings" aria-hidden="true"></div>
+                  <div class="album__page" id="albumPage"></div>
+                </div>
+                <footer class="album__footer">
+                  <button class="btn btn--small" id="albumPrev" type="button">‹ 上一页</button>
+                  <p class="album__pager">第 <b id="albumPageNo">1</b> / <span id="albumPageTotal">3</span> 页 <span class="album__dot">·</span> 每页 4 张</p>
+                  <button class="btn btn--small" id="albumNext" type="button">下一页 ›</button>
+                  <button class="btn btn--small album__readmore" id="albumReadMore" type="button">去读取梦境</button>
+                </footer>
+                <p class="sr-only" id="albumLive" role="status" aria-live="polite"></p>
+              </div>
+            </section>
+
+            <!-- 我的电脑 -->
+            <section class="window window--system" id="win-system" data-app="system" data-title="我的电脑"
+                     role="dialog" aria-labelledby="systemTitle" hidden>
+              <header class="window__bar" data-drag-handle>
+                <img class="window__icon" src="assets/computer/icons/computer.png" width="16" height="16" alt="">
+                <h2 class="window__title" id="systemTitle">我的电脑</h2>
+                <div class="window__controls">
+                  <button class="winbtn" type="button" data-win-action="minimize" aria-label="最小化我的电脑"><span class="glyph glyph--min" aria-hidden="true"></span></button>
+                  <button class="winbtn" type="button" data-win-action="maximize" aria-label="最大化或还原我的电脑"><span class="glyph glyph--max" aria-hidden="true"></span></button>
+                  <button class="winbtn winbtn--close" type="button" data-win-action="close" aria-label="关闭我的电脑"><span class="glyph glyph--close" aria-hidden="true"></span></button>
+                </div>
+              </header>
+              <div class="window__body system">
+                <div class="system__hero">
+                  <img src="assets/computer/icons/logo.png" width="48" height="48" alt="">
+                  <div>
+                    <h3>DREAM·98</h3>
+                    <p>梦的入口 · 旧电脑的内部</p>
+                  </div>
+                </div>
+                <fieldset class="groupbox">
+                  <legend>系统信息</legend>
+                  <dl class="specs">
+                    <div><dt>操作系统</dt><dd>DREAM·98 第二版</dd></div>
+                    <div><dt>处理器</dt><dd>一颗还在做梦的 486</dd></div>
+                    <div><dt>内存</dt><dd>640K 想象力，已用 99%</dd></div>
+                    <div><dt>显示器</dt><dd>彩虹 CRT · 支持所有颜色的梦</dd></div>
+                    <div><dt>当前用户</dt><dd>推门进来的人</dd></div>
+                  </dl>
+                </fieldset>
+                <p class="system__note">“处理器做梦的时候，请勿关机。”</p>
+              </div>
+            </section>
+
+            <!-- 回收站 -->
+            <section class="window window--recycle" id="win-recycle" data-app="recycle" data-title="回收站"
+                     role="dialog" aria-labelledby="recycleTitle" hidden>
+              <header class="window__bar" data-drag-handle>
+                <img class="window__icon" src="assets/computer/icons/recycle.png" width="16" height="16" alt="">
+                <h2 class="window__title" id="recycleTitle">回收站</h2>
+                <div class="window__controls">
+                  <button class="winbtn" type="button" data-win-action="minimize" aria-label="最小化回收站"><span class="glyph glyph--min" aria-hidden="true"></span></button>
+                  <button class="winbtn" type="button" data-win-action="maximize" aria-label="最大化或还原回收站"><span class="glyph glyph--max" aria-hidden="true"></span></button>
+                  <button class="winbtn winbtn--close" type="button" data-win-action="close" aria-label="关闭回收站"><span class="glyph glyph--close" aria-hidden="true"></span></button>
+                </div>
+              </header>
+              <div class="window__body recycle">
+                <img src="assets/computer/icons/recycle.png" width="72" height="72" alt="">
+                <h3>回收站是空的。</h3>
+                <p>这里没有丢掉的信，也没有没做完的梦。</p>
+                <p class="recycle__small">0 个对象 · 容量：一整片空白</p>
+              </div>
+            </section>
+          </div>
+
+          <!-- 开始菜单 -->
+          <nav class="startmenu" id="startMenu" aria-label="开始菜单" hidden>
+            <div class="startmenu__rail" aria-hidden="true">
+              <span class="startmenu__brand">DREAM</span><b>·98</b>
+            </div>
+            <ul class="startmenu__list">
+              <li><button class="startmenu__item" type="button" data-start-app="reader"><img src="assets/computer/icons/reader.png" width="32" height="32" alt=""><span><b>梦境读取器.exe</b><small>把梦读成一张卡片</small></span></button></li>
+              <li><button class="startmenu__item" type="button" data-start-app="notebook"><img src="assets/computer/icons/notebook.png" width="32" height="32" alt=""><span><b>梦的记事本</b><small>翻一翻收进来的梦</small></span></button></li>
+              <li class="startmenu__sep" role="separator"></li>
+              <li><button class="startmenu__item" type="button" data-start-app="system"><img src="assets/computer/icons/computer.png" width="32" height="32" alt=""><span><b>我的电脑</b><small>看看这台旧电脑</small></span></button></li>
+              <li><button class="startmenu__item" type="button" data-start-app="recycle"><img src="assets/computer/icons/recycle.png" width="32" height="32" alt=""><span><b>回收站</b><small>里面空空的</small></span></button></li>
+              <li class="startmenu__sep" role="separator"></li>
+              <li><button class="startmenu__item startmenu__item--plain" type="button" data-start-dialog="about"><img src="assets/computer/icons/info.png" width="24" height="24" alt=""><span><b>关于 DREAM·98</b></span></button></li>
+              <li><button class="startmenu__item startmenu__item--plain" type="button" data-start-dialog="reset"><img src="assets/computer/icons/info.png" width="24" height="24" alt=""><span><b>重置梦境记录…</b></span></button></li>
+              <li class="startmenu__sep" role="separator"></li>
+              <li><button class="startmenu__item startmenu__item--plain startmenu__item--power" type="button" data-start-action="shutdown"><img src="assets/computer/icons/power.png" width="24" height="24" alt=""><span><b>关机…</b></span></button></li>
+            </ul>
+          </nav>
+
+          <!-- 任务栏 -->
+          <footer class="taskbar" id="taskbar" aria-label="任务栏">
+            <button class="taskbar__start" id="startButton" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="startMenu">
+              <img src="assets/computer/icons/logo.png" width="16" height="16" alt="">
+              <span>开始</span>
+            </button>
+            <span class="taskbar__grip" aria-hidden="true"></span>
+            <div class="taskbar__tasks" id="taskButtons" aria-label="打开的程序"></div>
+            <div class="taskbar__tray" title="这里很安静，没有声音">
+              <img src="assets/computer/icons/logo.png" width="16" height="16" alt="">
+              <time class="taskbar__clock" id="taskbarClock" datetime="">00:00</time>
+            </div>
+          </footer>
+        </div>
+
+        <div class="crt-fx crt-fx--scan" aria-hidden="true"></div>
+        <div class="crt-fx crt-fx--glass" aria-hidden="true"></div>
+      </div>
+
+      <!-- 古早消息框 -->
+      <dialog class="retro-dialog" id="retroDialog" aria-labelledby="retroDialogTitle">
+        <div class="retro-dialog__bar"><span class="retro-dialog__title" id="retroDialogTitle"></span></div>
+        <div class="retro-dialog__body">
+          <img class="retro-dialog__icon" id="retroDialogIcon" src="assets/computer/icons/info.png" width="32" height="32" alt="">
+          <p class="retro-dialog__text" id="retroDialogText"></p>
+        </div>
+        <div class="retro-dialog__buttons" id="retroDialogButtons"></div>
+      </dialog>
+
+      <!-- 把一张卡放大、翻面读一读 -->
+      <dialog class="zoom-dialog" id="zoomDialog" aria-labelledby="zoomTitle">
+        <div class="zoom__window">
+          <header class="window__bar zoom__bar">
+            <img class="window__icon" src="assets/computer/icons/notebook.png" width="16" height="16" alt="">
+            <h2 class="window__title" id="zoomTitle">卡片放大</h2>
+            <button class="winbtn winbtn--close" type="button" id="zoomClose" aria-label="关闭放大卡片"><span class="glyph glyph--close" aria-hidden="true"></span></button>
+          </header>
+          <div class="zoom__body">
+            <div class="zoom__stage" id="zoomStage"></div>
+            <p class="zoom__hint" id="zoomHint">点击卡片，翻到背面。</p>
+            <button class="btn btn--small zoom__done" id="zoomDone" type="button">把它合上</button>
+          </div>
+        </div>
+      </dialog>
+
+      <p class="sr-only" id="computerLive" role="status" aria-live="polite"></p>
+    </div>
+
+    <!-- ====================================================================
+         桌上那本手绘记事本 · 条格日记本
+         点房间里的淡紫记事本翻开；在横线上用键盘写日记，文字实时出现，
+         自动留在本机浏览器里。底部可翻页；最后一页再往后是一张新纸。
+         ==================================================================== -->
+    <div class="diary" id="diary" role="dialog" aria-modal="true"
+         aria-labelledby="diaryTitle" aria-describedby="diaryHint" tabindex="-1" hidden>
+      <div class="diary__grain" aria-hidden="true"></div>
+      <svg class="diary__scenery" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <path id="diarySpark" d="M0-11C1.8-4.4 4.4-1.8 11 0 4.4 1.8 1.8 4.4 0 11-1.8 4.4-4.4 1.8-11 0-4.4-1.8-1.8-4.4 0-11Z"/>
+        </defs>
+        <g class="diary__doodle-cloud" transform="translate(96 336) rotate(-5)">
+          <path d="M2 70C-20 70-32 52-27 34-23 18-8 8 9 11 14-17 39-32 65-27 87-23 102-7 105 14 125 6 149 16 156 38 162 57 146 70 125 70Z"
+                fill="#fffbf5" fill-opacity=".67" stroke="#b8a9ca" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M43 40q7 7 14 0M91 37q7 6 13 0" fill="none" stroke="#9480a7" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M71 48q6 6 12 0" fill="none" stroke="#9480a7" stroke-width="2.2" stroke-linecap="round"/>
+          <ellipse cx="34" cy="50" rx="9" ry="5" fill="#f4b6c2" opacity=".56"/>
+          <ellipse cx="112" cy="48" rx="9" ry="5" fill="#f4b6c2" opacity=".56"/>
+        </g>
+        <g class="diary__doodle-rainbow" fill="none" stroke-linecap="round" opacity=".45">
+          <path d="M26 726A154 154 0 0 1 334 726" stroke="#ee9db4" stroke-width="13"/>
+          <path d="M45 726A135 135 0 0 1 315 726" stroke="#f3c877" stroke-width="13"/>
+          <path d="M64 726A116 116 0 0 1 296 726" stroke="#9cd1bc" stroke-width="13"/>
+          <path d="M83 726A97 97 0 0 1 277 726" stroke="#9fb2e2" stroke-width="13"/>
+          <path d="M102 726A78 78 0 0 1 258 726" stroke="#c0a6dc" stroke-width="13"/>
+          <g fill="#fffbf4" stroke="#a999bd" stroke-width="2.2">
+            <path d="M0 734c0-13 10-22 22-20 4-12 22-15 30-4 13-8 30 1 30 16 0 5-3 8-8 8Z" transform="translate(16 0)"/>
+            <path d="M0 734c0-13 10-22 22-20 4-12 22-15 30-4 13-8 30 1 30 16 0 5-3 8-8 8Z" transform="translate(266 0)"/>
+          </g>
+        </g>
+        <g class="diary__doodle-moon" transform="translate(1218 420) rotate(-12)">
+          <path d="M27-60A64 64 0 1 0 54 32 50 50 0 1 1 27-60Z" fill="#ffe7a2" fill-opacity=".65" stroke="#b9a27c" stroke-width="2.3" stroke-linejoin="round"/>
+          <path d="M-20-7q7 7 14 0" fill="none" stroke="#8e7995" stroke-width="2.4" stroke-linecap="round"/>
+          <ellipse cx="-29" cy="8" rx="8" ry="4.5" fill="#f3b3bd" opacity=".55"/>
+          <path d="M-24 22q9 7 17 0" fill="none" stroke="#8e7995" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+        <use href="#diarySpark" transform="translate(121 164) scale(1.8) rotate(9)" fill="#e3b76e" opacity=".46"/>
+        <use href="#diarySpark" transform="translate(228 116) scale(.86) rotate(-8)" fill="#e594ac" opacity=".54"/>
+        <use href="#diarySpark" transform="translate(1281 229) scale(1.35)" fill="#99cbb9" opacity=".55"/>
+        <use href="#diarySpark" transform="translate(1322 606) scale(1.05) rotate(11)" fill="#e7b56b" opacity=".5"/>
+        <use href="#diarySpark" transform="translate(1318 752) scale(.78)" fill="#e897ae" opacity=".55"/>
+        <use href="#diarySpark" transform="translate(1170 687) scale(.72) rotate(15)" fill="#9baad8" opacity=".55"/>
+        <use href="#diarySpark" transform="translate(64 592) scale(.78)" fill="#9acab8" opacity=".55"/>
+        <circle cx="235" cy="685" r="5" fill="#e4b16c" opacity=".45"/>
+        <circle cx="1340" cy="367" r="5.5" fill="#9cadd8" opacity=".5"/>
+        <circle cx="1260" cy="168" r="4" fill="#e59eb4" opacity=".5"/>
+        <circle cx="93" cy="783" r="4.5" fill="#e59eb4" opacity=".46"/>
+        <path d="M1129 238q17-21 36-8 19-12 34 8 0 21-35 39-35-18-35-39Z" fill="none" stroke="#dc93a9" stroke-width="2.3" opacity=".5"/>
+      </svg>
+
+      <header class="diary__top">
+        <div class="diary__brand">
+          <svg class="diary__brand-mark" viewBox="0 0 76 56" aria-hidden="true">
+            <path d="M16 49C7 49 2 43 4 35 5 29 11 25 18 27 22 16 32 10 43 14 49 17 52 22 53 28 61 25 68 29 70 36 72 44 66 49 59 49Z"
+                  fill="#fffaf0" stroke="#58416a" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M26 25C29 11 46 9 50 25" fill="none" stroke="#e88da9" stroke-width="3.7" stroke-linecap="round"/>
+            <path d="M21 27C25 7 50 5 55 27" fill="none" stroke="#f0c569" stroke-width="3.7" stroke-linecap="round"/>
+            <path d="M16 29C22 1 53 0 60 29" fill="none" stroke="#8ec8b7" stroke-width="3.7" stroke-linecap="round"/>
+            <circle cx="32" cy="37" r="1.7" fill="#58416a"/><circle cx="44" cy="37" r="1.7" fill="#58416a"/>
+            <path d="M35.5 41q2.5 2.4 5 0" fill="none" stroke="#58416a" stroke-width="1.8" stroke-linecap="round"/>
+            <ellipse cx="27" cy="41" rx="3.3" ry="1.8" fill="#f3b1be" opacity=".8"/><ellipse cx="49" cy="41" rx="3.3" ry="1.8" fill="#f3b1be" opacity=".8"/>
+          </svg>
+          <div>
+            <h2 class="diary__title" id="diaryTitle">梦的记事本</h2>
+            <p class="diary__subtitle">手绘条格本 · 把今天写在横线上</p>
+          </div>
+        </div>
+        <button class="diary__close" id="diaryClose" type="button" aria-label="合上记事本，回到房间">
+          <span class="diary__close-x" aria-hidden="true">×</span><span>合上本子</span>
+        </button>
+      </header>
+
+      <div class="diary__stage" id="diaryStage">
+        <div class="diary__book" id="diaryBook" data-layout="wide">
+          <div class="diary__cover" aria-hidden="true"></div>
+          <div class="diary__stack diary__stack--a" aria-hidden="true"></div>
+          <div class="diary__stack diary__stack--b" aria-hidden="true"></div>
+
+          <article class="diary__sheet" id="diarySheet" data-ink="0">
+            <header class="diary__sheet-head">
+              <p class="diary__date">
+                <span class="diary__date-label">日期</span>
+                <span class="diary__date-value"></span>
+                <span class="diary__day-value"></span>
+              </p>
+              <svg class="diary__weather" viewBox="0 0 86 48" aria-hidden="true">
+                <path d="M21 36a17 17 0 0 1 30 0" fill="none" stroke="#e999ae" stroke-width="4" stroke-linecap="round"/>
+                <path d="M27 36a11 11 0 0 1 18 0" fill="none" stroke="#eec66d" stroke-width="4" stroke-linecap="round"/>
+                <path d="M32.5 36a5.5 5.5 0 0 1 7 0" fill="none" stroke="#8fcdbb" stroke-width="4" stroke-linecap="round"/>
+                <path d="M62 15c2-5 8-5 10-1 4-4 10-2 11 3 4 0 6 5 3 8H59c-5-3-3-10 3-10Z" fill="#fffaf2" stroke="#71608c" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M40 12l1.5 4.2 4.2 1.5-4.2 1.5L40 23.4l-1.5-4.2-4.2-1.5 4.2-1.5Z" fill="#f3cd79" stroke="#806a94" stroke-width="1.1" stroke-linejoin="round"/>
+                <circle cx="74" cy="34" r="2.2" fill="#9eaedf"/>
+              </svg>
+            </header>
+            <textarea class="diary__ink" id="diaryInk" name="diary" rows="1" maxlength="20000"
+                      spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" wrap="soft"
+                      placeholder="今天，我梦见……" aria-label="在横线上写日记"></textarea>
+            <span class="diary__folio" aria-hidden="true">— <b class="diary__folio-no">1</b> —</span>
+          </article>
+
+          <div class="diary__leaf" id="diaryLeaf" aria-hidden="true">
+            <div class="diary__leaf-face diary__leaf-face--front diary__sheet" id="diaryLeafFront"></div>
+            <div class="diary__leaf-face diary__leaf-face--back">
+              <span class="diary__back-mark">梦的另一面</span>
+              <svg class="diary__back-star" viewBox="0 0 24 24"><path d="M12 2.5l2.6 6.2 6.7.5-5.1 4.3 1.6 6.5L12 16.6 6.2 20l1.6-6.5L2.7 9.2l6.7-.5z" fill="#f4d889" stroke="#806a94" stroke-width="1.4" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+
+          <div class="diary__rings" aria-hidden="true"></div>
+          <div class="diary__ribbon" aria-hidden="true"></div>
+          <div class="diary__tape" aria-hidden="true"></div>
+          <span class="diary__sticker diary__sticker--heart" aria-hidden="true">
+            <svg viewBox="0 0 28 26"><path d="M14 23C7 18 2 13 3 8c1-6 9-7 11-1 2-6 10-5 11 1 1 5-4 10-11 15Z" fill="#f4afc2" stroke="#654b73" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 8c1-2 3-2 4 0" fill="none" stroke="#fff4f4" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+          <span class="diary__sticker diary__sticker--star" aria-hidden="true">
+            <svg viewBox="0 0 28 28"><path d="M14 2.8l3.2 7.1 7.8.8-5.8 5.3 1.7 7.7L14 19.8 7.1 23.7l1.7-7.7L3 10.7l7.8-.8z" fill="#f6d67f" stroke="#654b73" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+      </div>
+
+      <footer class="diary__foot">
+        <p class="diary__save" id="diarySave" aria-hidden="true">
+          <span class="diary__save-heart">♥</span><span id="diarySaveText">会自动收进本子里</span>
+        </p>
+        <div class="diary__turn">
+          <button class="diary__btn diary__btn--prev" id="diaryPrev" type="button" aria-label="翻到上一页">
+            <span class="diary__arrow" aria-hidden="true">‹</span><span>上一页</span>
+          </button>
+          <p class="diary__pager">第 <b id="diaryPageNo">1</b> <span class="diary__pager-of">/ <span id="diaryPageTotal">3</span> 页</span></p>
+          <button class="diary__btn diary__btn--next" id="diaryNext" type="button" aria-label="翻到下一页">
+            <span id="diaryNextLabel">下一页</span><span class="diary__arrow" aria-hidden="true">›</span>
+          </button>
+        </div>
+        <p class="diary__hint" id="diaryHint">在横线上直接打字，本子会替你收好。</p>
+      </footer>
+      <p class="sr-only" id="diaryLive" role="status" aria-live="polite"></p>
+    </div>
+
+    <!-- ====================================================================
+         梦的卡带 · 07 《梦的尾巴》
+         点房间里的薄荷游戏机：它会被放大，屏幕亮起，十字键和 A / B / START
+         都能点，键盘用 WASD（或方向键）。小夜猫吃星屑、尾巴越来越长。
+         ==================================================================== -->
+    <div class="arcade" id="arcade" role="dialog" aria-modal="true"
+         aria-labelledby="arcadeTitle" aria-describedby="arcadeDesc" tabindex="-1" hidden>
+      <div class="arcade__grain" aria-hidden="true"></div>
+      <svg class="arcade__scenery" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <defs>
+          <path id="arcadeSpark" d="M0-11C1.8-4.4 4.4-1.8 11 0 4.4 1.8 1.8 4.4 0 11-1.8 4.4-4.4 1.8-11 0-4.4-1.8-1.8-4.4 0-11Z"/>
+          <linearGradient id="arcadeRainbowGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#eea6bd"/><stop offset=".33" stop-color="#f3d28d"/><stop offset=".62" stop-color="#a9dacb"/><stop offset=".82" stop-color="#a7bde8"/><stop offset="1" stop-color="#c6b3ee"/>
+          </linearGradient>
+        </defs>
+        <g class="arcade__doodle arcade__doodle--rainbow" fill="none" stroke="url(#arcadeRainbowGrad)" stroke-linecap="round" opacity=".34">
+          <path d="M -28 562 C 48 410 226 396 300 532" stroke-width="17"/>
+          <path d="M -8 598 C 57 469 206 451 270 564" stroke-width="15" opacity=".8"/>
+        </g>
+        <g class="arcade__doodle arcade__doodle--moon" opacity=".54">
+          <path d="M1270 92 A48 48 0 1 0 1331 170 A39 39 0 0 1 1270 92 Z" fill="#ffe7aa"/>
+          <circle cx="1328" cy="109" r="4" fill="#ffe7aa"/><circle cx="1344" cy="129" r="2.4" fill="#f7cfe0"/>
+        </g>
+        <g class="arcade__doodle arcade__doodle--clouds" fill="#fffaf2" stroke="#c9bce5" stroke-width="2.4" opacity=".56">
+          <path d="M 60 808 C 60 782 86 770 108 780 C 116 748 162 740 182 770 C 210 760 228 784 222 808 Z"/>
+          <path d="M 1190 828 C 1190 804 1214 790 1236 800 C 1244 772 1288 762 1308 792 C 1334 782 1354 806 1348 828 Z"/>
+          <path d="M 704 76 C 704 60 720 51 735 58 C 741 40 770 35 783 55 C 800 50 814 63 810 76 Z" opacity=".5"/>
+        </g>
+        <g class="arcade__specks" opacity=".75">
+          <use href="#arcadeSpark" transform="translate(94 142) scale(1.7) rotate(8)" fill="#e5b16e"/>
+          <use href="#arcadeSpark" transform="translate(246 86) scale(.9)" fill="#dc98b3"/>
+          <use href="#arcadeSpark" transform="translate(1250 276) scale(1.25) rotate(-12)" fill="#8fc6bd"/>
+          <use href="#arcadeSpark" transform="translate(1356 488) scale(.84)" fill="#e5b16e"/>
+          <use href="#arcadeSpark" transform="translate(118 652) scale(.86) rotate(14)" fill="#b8a3df"/>
+          <use href="#arcadeSpark" transform="translate(1322 738) scale(1.6) rotate(-7)" fill="#e396b2"/>
+          <use href="#arcadeSpark" transform="translate(60 420) scale(.74)" fill="#a7badf"/>
+          <use href="#arcadeSpark" transform="translate(1120 116) scale(.72)" fill="#e3b477"/>
+        </g>
+        <g class="arcade__dots" fill="#b9a2d6" opacity=".38">
+          <circle cx="332" cy="220" r="2.4"/><circle cx="366" cy="270" r="1.6"/><circle cx="1090" cy="646" r="2"/><circle cx="1136" cy="606" r="1.5"/><circle cx="1330" cy="320" r="1.8"/>
+        </g>
+      </svg>
+
+      <header class="arcade__top">
+        <div class="arcade__brand">
+          <img class="arcade__brand-mark" src="assets/room/console.svg" width="520" height="640" alt="" aria-hidden="true">
+          <div class="arcade__brand-text">
+            <p class="arcade__eyebrow">梦的卡带 · 07</p>
+            <h2 class="arcade__title" id="arcadeTitle">梦的尾巴</h2>
+          </div>
+        </div>
+        <p class="arcade__tagline" aria-hidden="true">陪一只贪吃的小夜猫，把今晚的梦吃饱。</p>
+        <button class="arcade__close" id="arcadeClose" type="button" aria-label="收好游戏机，回到房间">
+          <span class="arcade__close-x" aria-hidden="true">×</span><span>收好游戏机</span>
+        </button>
+      </header>
+
+      <div class="arcade__stage">
+        <aside class="arcade__note arcade__note--left">
+          <div class="arcade__paper">
+            <span class="arcade__tape" aria-hidden="true"></span>
+            <p class="arcade__kicker">今夜的小梦</p>
+            <p class="arcade__headline">喂饱一只<br><em>贪吃的小夜猫</em></p>
+            <p class="arcade__copy" id="arcadeDesc">吞下一颗星屑，尾巴就长一节。从一边溜出去，会从另一边钻回来——只是别咬到自己的尾巴。</p>
+            <p class="arcade__goal">
+              <svg class="arcade__goal-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.75 6.28 6.85.68-5.1 4.62 1.45 6.72L12 17.47 6.05 20.9l1.45-6.72L2.4 9.56l6.85-.68z" fill="#f6d481" stroke="#6e507d" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              <span>吃满 <b>10</b> 颗，做一个饱饱的梦。</span>
+            </p>
+          </div>
+        </aside>
+
+        <div class="arcade__console" id="arcadeConsole">
+          <img class="arcade__art" src="assets/room/console.svg" width="520" height="640"
+               alt="放大的薄荷色复古游戏机，插着梦的卡带 07，屏幕上亮着《梦的尾巴》" draggable="false" decoding="async">
+          <button class="arcade__screen" id="arcadeScreen" type="button"
+                  aria-label="《梦的尾巴》游戏画面。点击开始或暂停。">
+            <canvas class="arcade__canvas" id="arcadeCanvas" width="392" height="320" aria-hidden="true"></canvas>
+            <span class="arcade__glass" aria-hidden="true"></span>
+          </button>
+          <div class="arcade__keys" role="group" aria-label="游戏机按键">
+            <button class="arcade__key arcade__key--up" type="button" data-dir="up" aria-label="十字键：向上" title="上（W）"><span aria-hidden="true">↑</span></button>
+            <button class="arcade__key arcade__key--right" type="button" data-dir="right" aria-label="十字键：向右" title="右（D）"><span aria-hidden="true">→</span></button>
+            <button class="arcade__key arcade__key--down" type="button" data-dir="down" aria-label="十字键：向下" title="下（S）"><span aria-hidden="true">↓</span></button>
+            <button class="arcade__key arcade__key--left" type="button" data-dir="left" aria-label="十字键：向左" title="左（A）"><span aria-hidden="true">←</span></button>
+            <button class="arcade__key arcade__key--a" type="button" data-action="restart" aria-label="游戏机 A 键：重新开始" title="A：重新开始"></button>
+            <button class="arcade__key arcade__key--b" type="button" data-action="title" aria-label="游戏机 B 键：回到标题" title="B：回到标题"></button>
+            <button class="arcade__key arcade__key--start" type="button" data-action="primary" aria-label="START 键：开始、暂停或继续" title="START：开始 / 暂停"></button>
+          </div>
+        </div>
+
+        <aside class="arcade__note arcade__note--right">
+          <section class="arcade__guide" aria-label="怎么玩">
+            <p class="arcade__kicker">怎么玩</p>
+            <div class="arcade__wasd" aria-hidden="true">
+              <span>W</span><span>A</span><span>S</span><span>D</span>
+            </div>
+            <p class="arcade__guide-line"><b>WASD</b> 或点游戏机上的<b>十字键</b></p>
+            <p class="arcade__guide-small">键盘方向键也可以 · 从一边出去，会从另一边回来</p>
+            <ul class="arcade__pills" aria-label="游戏机上的其他按键">
+              <li><b>A</b> 重来</li><li><b>B</b> 回标题</li><li><b>START</b> 暂停</li>
+            </ul>
+          </section>
+          <section class="arcade__record" aria-label="游戏记录">
+            <p class="arcade__kicker">今夜记录</p>
+            <dl>
+              <div><dt>这一局</dt><dd><b id="arcadeStars">0</b><small> / 10 颗</small></dd></div>
+              <div><dt>最好的一夜</dt><dd><b id="arcadeBest">0</b><small> / 10 颗</small></dd></div>
+              <div><dt>吃饱的次数</dt><dd><b id="arcadeWins">0</b><small> 次</small></dd></div>
+              <div><dt>一共吃下</dt><dd><b id="arcadeTotal">0</b><small> 颗</small></dd></div>
+            </dl>
+          </section>
+        </aside>
+      </div>
+
+      <p class="sr-only" id="arcadeLive" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="veil" aria-hidden="true"></div>
+    <p class="sr-only" id="liveStatus" role="status" aria-live="polite"></p>
+    <noscript>
+      <p class="noscript-note">请开启 JavaScript 后进入。</p>
+    </noscript>
+  </main>
+  <script src="script.js" defer></script>
+  <script src="room.js" defer></script>
+  <script src="computer.js" defer></script>
+  <script src="diary.js" defer></script>
+  <script src="game.js" defer></script>
+</body>
+</html>
